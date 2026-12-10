@@ -1,14 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { SECTIONS } from "@/components/rail-nav";
+
+const NAV = [
+  { href: "/", label: "Board" },
+  { href: "/containers", label: "Register" },
+  { href: "/voyages", label: "Voyages" },
+  { href: "/holds", label: "Holds" },
+  { href: "/ports", label: "Ports" },
+  { href: "/intake", label: "Intake" },
+];
 
 type Theme = "light" | "dark";
 
 export function Topline() {
   const path = usePathname() || "/";
-  const current = SECTIONS.find((s) => (s.href === "/" ? path === "/" : path.startsWith(s.href))) ?? SECTIONS[0];
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
@@ -26,20 +34,27 @@ export function Topline() {
   }
 
   return (
-    <div className="topline">
-      <span className="topline__title">
-        {current.code} · {current.label} <span style={{ color: "var(--dim)", fontWeight: 400 }}>— {current.note}</span>
-      </span>
-      <div className="topline__tools">
-        <button
-          className="themebtn"
-          onClick={() => choose(theme === "dark" ? "light" : "dark")}
-          aria-label={`Switch to ${theme === "dark" ? "day" : "night"} shift`}
-        >
+    <header className="topbar">
+      <Link href="/" className="mark">
+        <i aria-hidden />
+        BERTH
+      </Link>
+      <nav className="topnav" aria-label="Sections">
+        {NAV.map((n) => {
+          const on = n.href === "/" ? path === "/" : path.startsWith(n.href);
+          return (
+            <Link key={n.href} href={n.href} data-on={on ? "true" : "false"}>
+              {n.label}
+            </Link>
+          );
+        })}
+      </nav>
+      <div className="topbar__right">
+        <button className="themebtn" onClick={() => choose(theme === "dark" ? "light" : "dark")} aria-label="Switch shift">
           <i aria-hidden />
           {theme === "dark" ? "Night" : "Day"}
         </button>
       </div>
-    </div>
+    </header>
   );
 }
