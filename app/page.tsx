@@ -51,7 +51,7 @@ export default async function Console() {
       <Headline
         value={needsYou}
         unit={needsYou === 1 ? "box needs you" : "boxes need you"}
-        tone={needsYou ? "held" : "accent"}
+        tone="plain"
         sub={
           <>
             {needsYou === 0
