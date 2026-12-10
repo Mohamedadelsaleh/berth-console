@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Barlow, Spline_Sans_Mono } from "next/font/google";
+import { Anybody, Azeret_Mono } from "next/font/google";
 import "./globals.css";
-import { Rail } from "@/components/rail";
 import { Topline } from "@/components/topline";
 
-const barlow = Barlow({ subsets: ["latin"], weight: ["400","500","600"], variable: "--font-barlow", display: "swap" });
-const spline = Spline_Sans_Mono({ subsets: ["latin"], weight: ["400","500","600"], variable: "--font-spline", display: "swap" });
+const anybody = Anybody({ subsets: ["latin"], variable: "--font-anybody", display: "swap", axes: ["wdth"] });
+const azeret = Azeret_Mono({ subsets: ["latin"], weight: ["400","500","600","700"], variable: "--font-azeret", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Berth — container console",
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" className={`${barlow.variable} ${spline.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${anybody.variable} ${azeret.variable}`} suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{
@@ -23,13 +22,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "(function(){try{var s=localStorage.getItem('berth-theme');var m=window.matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=(s==='light'||s==='dark')?s:(m?'light':'dark');}catch(e){}})();",
           }}
         />
-        <div className="shell">
-          <Rail />
-          <div className="main">
-            <Topline />
-            {children}
-          </div>
-        </div>
+        <Topline />
+        {children}
       </body>
     </html>
   );
